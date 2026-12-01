@@ -106,3 +106,36 @@ test('compares a trace with another one of the same operation', async ({ page })
   await expect(page.locator('app-trace-compare .card.fast')).toBeVisible();
   await expect(page.getByText('this trace')).toBeVisible();
 });
+
+test('notifies a firing rule and opens its service on tap', async ({ page }) => {
+  // A fake browser Notification that remembers what was shown and can be "tapped".
+  await page.addInitScript(() => {
+    const shown: EventTarget[] = [];
+    class FakeNotification extends EventTarget {
+      static permission = 'granted';
+      static requestPermission = async () => 'granted';
+      constructor(readonly title: string) {
+        super();
+        shown.push(this);
+      }
+      close() {}
+    }
+    Object.assign(window, { Notification: FakeNotification, shownNotifications: shown });
+  });
+
+  await page.goto('/tabs/traces');
+
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        (window as unknown as { shownNotifications: { title: string }[] }).shownNotifications.map((n) => n.title),
+      ),
+    )
+    .toContain('Payment error rate is firing');
+
+  await page.evaluate(() => {
+    const [first] = (window as unknown as { shownNotifications: EventTarget[] }).shownNotifications;
+    first.dispatchEvent(new Event('click'));
+  });
+  await expect(page).toHaveURL(/\/tabs\/services\/payment$/);
+});

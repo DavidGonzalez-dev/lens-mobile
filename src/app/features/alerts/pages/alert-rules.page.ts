@@ -17,9 +17,8 @@ import {
 } from '@ionic/angular';
 
 import { AlertStatus } from '../../../telemetry/domain';
-import { ALERT_REPOSITORY, TELEMETRY_REPOSITORY } from '../../../telemetry/telemetry.tokens';
+import { AlertMonitor } from '../alert-monitor';
 import { AGGREGATE_LABELS, formatAlertValue } from '../alert-rule-form';
-import { evaluateAlertRules } from '../evaluate-alert-rules';
 
 /** RF-07: alert rules with their current status. Opening the screen evaluates them (RF-09 history). */
 @Component({
@@ -95,11 +94,11 @@ export class AlertRulesPage {
   protected readonly AGGREGATE_LABELS = AGGREGATE_LABELS;
   protected readonly formatAlertValue = formatAlertValue;
 
-  private readonly alerts = inject(ALERT_REPOSITORY);
-  private readonly telemetry = inject(TELEMETRY_REPOSITORY);
+  private readonly monitor = inject(AlertMonitor);
 
+  /** Goes through the monitor, so a rule that fires here also sends its notification. */
   protected readonly rules = resource({
-    loader: () => evaluateAlertRules(this.alerts, this.telemetry, Date.now()),
+    loader: () => this.monitor.check(),
   });
 
   /** Ionic keeps this page alive under the tab: re-evaluate when coming back from the editor. */

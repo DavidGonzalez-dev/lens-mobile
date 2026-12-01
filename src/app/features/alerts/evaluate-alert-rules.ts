@@ -3,6 +3,7 @@ import {
   evaluateRule,
   type AlertRepository,
   type AlertRule,
+  type AlertTransition,
   type TelemetryRepository,
   type TimeRange,
 } from '../../telemetry/domain';
@@ -11,6 +12,8 @@ import {
 export interface EvaluatedRule {
   rule: AlertRule;
   value: number;
+  /** The status change this evaluation caused, or null when the status stayed the same. */
+  transition: AlertTransition | null;
 }
 
 /** Smallest range that covers the rule's window, so fewer points are loaded. */
@@ -39,14 +42,14 @@ export async function evaluateAlertRules(
     const transition = detectTransition(rule, evaluation, nowMs);
 
     if (transition === null) {
-      evaluated.push({ rule, value: evaluation.value });
+      evaluated.push({ rule, value: evaluation.value, transition: null });
       continue;
     }
 
     const updated: AlertRule = { ...rule, status: evaluation.status, updatedAtMs: nowMs };
     await alerts.addAlertTransition(transition);
     await alerts.updateAlertRule(updated);
-    evaluated.push({ rule: updated, value: evaluation.value });
+    evaluated.push({ rule: updated, value: evaluation.value, transition });
   }
 
   return evaluated;
