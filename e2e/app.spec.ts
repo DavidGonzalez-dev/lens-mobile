@@ -93,3 +93,16 @@ test('switches the theme and loads another demo scenario', async ({ page }) => {
   await expect(page.getByText('(loaded)')).toBeVisible();
   await expect(page.locator('ion-select')).toContainText('Retry storm');
 });
+
+test('compares a trace with another one of the same operation', async ({ page }) => {
+  await page.goto('/tabs/traces');
+
+  await page.locator('ion-item[href^="/tabs/traces/"]').first().click();
+  await expect(page).toHaveURL(/\/tabs\/traces\/[^/?]+$/);
+
+  await page.locator('ion-button', { hasText: 'Compare' }).click();
+  await expect(page).toHaveURL(/\/tabs\/traces\/[^/]+\/compare$/);
+  await expect(page.locator('app-trace-compare .card.slow')).toBeVisible();
+  await expect(page.locator('app-trace-compare .card.fast')).toBeVisible();
+  await expect(page.getByText('this trace')).toBeVisible();
+});

@@ -16,6 +16,8 @@ export type { TelemetryRepository, TraceQuery } from './repositories/telemetry-r
 
 // Functions: traces
 export { criticalPath } from './functions/critical-path';
+export { diffSpans, type SpanDiff } from './functions/diff-spans';
+export { pickComparisonPair, type ComparisonPair } from './functions/pick-comparison-pair';
 export { getSpansByTrace, summarizeTraces } from './functions/summarize-traces';
 
 // Functions: RED metrics
