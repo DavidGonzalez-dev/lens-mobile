@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { createAlertRepository, createTelemetryRepository } from './create-repositories';
 import { DEFAULT_ALERT_RULES } from './demo/default-alert-rules';
+import { InMemoryAlertRepository } from './in-memory/in-memory-alert-repository';
+import { SqliteAlertRepository } from './sqlite/sqlite-alert-repository';
 
 const NOW_MS = 1_763_400_000_000;
 
@@ -28,5 +30,12 @@ describe('repository factories', () => {
     await first.deleteAlertRule(DEFAULT_ALERT_RULES[0].id);
 
     expect(await createAlertRepository().getAlertRules()).toHaveLength(DEFAULT_ALERT_RULES.length);
+  });
+});
+
+describe('alert repository per platform', () => {
+  it('uses SQLite on the phone and memory in the browser', () => {
+    expect(createAlertRepository(true)).toBeInstanceOf(SqliteAlertRepository);
+    expect(createAlertRepository(false)).toBeInstanceOf(InMemoryAlertRepository);
   });
 });
