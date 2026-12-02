@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2732 2732"><rect width="2732" height="2732" fill="#f5f5f5"/><g transform="translate(1366 1250) scale(0.62) translate(-521 -521)">
+<circle cx="440" cy="440" r="230" fill="none" stroke="#2b2b2b" stroke-width="72"/>
+<line x1="612" y1="612" x2="820" y2="820" stroke="#2b2b2b" stroke-width="96" stroke-linecap="round"/>
+<polyline points="262,440 350,440 398,336 474,560 532,394 570,440 618,440" fill="none" stroke="#2b2b2b" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+</g><text x="1366" y="1760" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="150" font-weight="500" letter-spacing="6" fill="#2b2b2b">Lens</text></svg>
