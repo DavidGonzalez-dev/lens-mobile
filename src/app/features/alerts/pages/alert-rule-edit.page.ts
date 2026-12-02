@@ -30,6 +30,7 @@ import {
   validateRuleForm,
   type AlertRuleForm,
 } from '../alert-rule-form';
+import { newRuleId } from '../new-rule-id';
 
 /** RF-07: create a rule (no ruleId) or edit / delete one (ruleId from the route). */
 @Component({
@@ -235,7 +236,7 @@ export class AlertRuleEditPage {
     try {
       const existing = this.data.hasValue() ? this.data.value().rule : undefined;
       if (existing === undefined) {
-        await this.alerts.createAlertRule(toAlertRule(this.form(), crypto.randomUUID(), Date.now()));
+        await this.alerts.createAlertRule(toAlertRule(this.form(), newRuleId(), Date.now()));
       } else {
         await this.alerts.updateAlertRule(toAlertRule(this.form(), existing.id, Date.now(), existing));
       }
