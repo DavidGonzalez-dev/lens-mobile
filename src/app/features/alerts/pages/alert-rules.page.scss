@@ -1,0 +1,8 @@
+.end-value.firing {
+  color: var(--ion-color-danger);
+  font-weight: 700;
+}
+ion-content {
+  /* Room so the + button never hides the last rule. */
+  --padding-bottom: 88px;
+}

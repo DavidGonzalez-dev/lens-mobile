@@ -10,6 +10,8 @@ import {
   IonList,
   IonSegment,
   IonSegmentButton,
+  IonSelect,
+  IonSelectOption,
   IonSpinner,
   IonText,
   IonTitle,
@@ -20,11 +22,16 @@ import { sortServices, type ServiceSort, type TimeRange } from '../../../telemet
 import { TELEMETRY_DATA_VERSION, TELEMETRY_REPOSITORY } from '../../../telemetry/telemetry.tokens';
 
 const NS_PER_MS = 1_000_000;
+/** Error rate from which a service is critical (red dot) or a warning (yellow dot). */
+const CRITICAL_ERROR_RATE = 0.05;
+const WARNING_ERROR_RATE = 0.01;
 
 /** RF-01: every service with its RED summary, in a range, sorted by errors or latency. */
 @Component({
   selector: 'app-service-list',
   imports: [
+    IonSelect,
+    IonSelectOption,
     RouterLink,
     DecimalPipe,
     PercentPipe,
@@ -41,6 +48,7 @@ const NS_PER_MS = 1_000_000;
     IonSpinner,
     IonButton,
   ],
+  styleUrl: './service-list.page.scss',
   templateUrl: './service-list.page.html',
 })
 export class ServiceListPage {
@@ -62,4 +70,12 @@ export class ServiceListPage {
   protected readonly sorted = computed(() =>
     sortServices(this.services.hasValue() ? this.services.value() : [], this.sortBy()),
   );
+
+  /** CSS class of the status dot in front of each service. */
+  protected health(errorRate: number): 'critical' | 'warning' | 'ok' {
+    if (errorRate >= CRITICAL_ERROR_RATE) {
+      return 'critical';
+    }
+    return errorRate >= WARNING_ERROR_RATE ? 'warning' : 'ok';
+  }
 }

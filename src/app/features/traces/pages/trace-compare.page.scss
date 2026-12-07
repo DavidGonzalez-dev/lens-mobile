@@ -1,86 +1,74 @@
-.operation {
-  display: block;
-  padding: 12px 16px 0;
-}
-.cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 12px 16px;
+.legend {
+  margin-bottom: 12px;
 }
 .card {
-  display: block;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid var(--ion-color-step-150, #333);
-  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 13px;
+  color: var(--lens-text-muted);
   text-decoration: none;
 }
-.card.slow {
-  border-color: var(--ion-color-danger);
+.swatch {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
 }
-.card.fast {
-  border-color: var(--ion-color-success);
+.card.slow .swatch,
+.bar.slow {
+  background: var(--lens-bar-strong);
 }
-.card .label {
-  font-size: 12px;
-  text-transform: uppercase;
-  opacity: 0.8;
+.card.fast .swatch,
+.bar.fast {
+  background: var(--lens-bar-soft);
 }
-.card .duration {
-  display: block;
-  font-size: 22px;
-  font-weight: 700;
-  margin: 4px 0;
-}
-.card small {
-  display: block;
-  opacity: 0.7;
-}
-.total {
-  padding: 0 16px 8px;
-  font-size: 14px;
+.biggest {
+  font-size: 16px;
+  font-weight: 500;
 }
 .row {
   display: grid;
-  grid-template-columns: 1fr 56px 56px 64px;
+  grid-template-columns: 1fr 72px;
+  grid-template-areas:
+    'name name'
+    'bars delta';
   align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 4px 16px;
-  border-bottom: 1px solid var(--ion-color-step-100, #2a2a2a);
-  font-size: 14px;
-}
-.row.head {
-  min-height: 32px;
-  font-size: 12px;
-  font-weight: 600;
-  opacity: 0.8;
-}
-.num {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+  column-gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--lens-divider);
 }
 .name {
+  grid-area: name;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  font-size: 13px;
 }
 .name small {
+  color: var(--lens-text-muted);
+}
+.bars {
+  grid-area: bars;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 6px;
+}
+.bar {
   display: block;
-  opacity: 0.7;
+  min-width: 2px;
+  height: 12px;
+  border-radius: 2px;
 }
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  margin-right: 4px;
+.delta {
+  grid-area: delta;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
-.worse {
-  color: var(--ion-color-danger);
-  font-weight: 600;
-}
-.better {
+.delta.better {
   color: var(--ion-color-success);
 }

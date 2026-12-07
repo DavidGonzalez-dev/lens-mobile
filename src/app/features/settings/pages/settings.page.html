@@ -5,59 +5,68 @@
 </ion-header>
 
 <ion-content>
-  <ion-list>
-    <ion-list-header><ion-label>Data source</ion-label></ion-list-header>
-    <ion-radio-group value="local">
-      <ion-item>
-        <ion-radio value="local">Local (on this device)</ion-radio>
-      </ion-item>
-      <ion-item>
-        <ion-radio value="lens" [disabled]="true">Lens server</ion-radio>
-      </ion-item>
-    </ion-radio-group>
-    <ion-note class="hint">This prototype uses simulated data. The Lens server arrives in the final version.</ion-note>
-  </ion-list>
+  <h2 class="section-title first">Data source</h2>
+  <ion-radio-group value="local">
+    <ion-radio value="local" labelPlacement="end" justify="start">Local (on this device)</ion-radio>
+    <ion-radio value="lens" labelPlacement="end" justify="start" [disabled]="true">Lens server</ion-radio>
+  </ion-radio-group>
 
-  <ion-list>
-    <ion-list-header><ion-label>Demo scenario</ion-label></ion-list-header>
-    <ion-item>
-      <ion-select
-        label="Incident"
-        labelPlacement="stacked"
-        [value]="selectedScenario()"
-        (ionChange)="selectedScenario.set($event.detail.value)"
-      >
-        @for (option of scenarios; track option.id) {
-          <ion-select-option [value]="option.id">{{ option.label }}</ion-select-option>
-        }
-      </ion-select>
-    </ion-item>
-    <ion-note class="hint">
-      {{ selectedDescription() }}
-      @if (selectedScenario() === store.settings().scenario) {
-        (loaded)
-      }
-    </ion-note>
-    <div class="ion-padding-horizontal">
-      <ion-button
-        expand="block"
-        fill="outline"
-        [disabled]="selectedScenario() === store.settings().scenario"
-        (click)="loadScenario()"
-      >
-        Load scenario
-      </ion-button>
-    </div>
-  </ion-list>
+  <label class="field-label" for="server-url">Server URL</label>
+  <ion-input
+    id="server-url"
+    class="field"
+    fill="outline"
+    aria-label="Server URL"
+    placeholder="https://lens.example.com"
+    [disabled]="true"
+  />
+  <label class="field-label" for="server-token">Token</label>
+  <ion-input
+    id="server-token"
+    class="field"
+    fill="outline"
+    type="password"
+    aria-label="Token"
+    placeholder="••••••••••••"
+    [disabled]="true"
+  />
+  <span class="muted">This prototype uses simulated data. The Lens server arrives in the final version.</span>
 
-  <ion-list>
-    <ion-list-header><ion-label>Theme</ion-label></ion-list-header>
-    <div class="ion-padding-horizontal">
-      <ion-segment [value]="store.settings().theme" (ionChange)="setTheme($event.detail.value)">
-        <ion-segment-button value="light"><ion-label>Light</ion-label></ion-segment-button>
-        <ion-segment-button value="dark"><ion-label>Dark</ion-label></ion-segment-button>
-        <ion-segment-button value="system"><ion-label>System</ion-label></ion-segment-button>
-      </ion-segment>
-    </div>
-  </ion-list>
+  <h2 class="section-title">Demo scenario</h2>
+  <label class="field-label" for="scenario">Scenario</label>
+  <ion-select
+    id="scenario"
+    class="field"
+    fill="outline"
+    aria-label="Scenario"
+    [value]="selectedScenario()"
+    (ionChange)="selectedScenario.set($event.detail.value)"
+  >
+    @for (option of scenarios; track option.id) {
+      <ion-select-option [value]="option.id">{{ option.label }}</ion-select-option>
+    }
+  </ion-select>
+  <span class="muted">
+    {{ selectedDescription() }}
+    @if (selectedScenario() === store.settings().scenario) {
+      (loaded)
+    }
+  </span>
+  <ion-button
+    expand="block"
+    fill="outline"
+    [disabled]="selectedScenario() === store.settings().scenario"
+    (click)="loadScenario()"
+  >
+    Load scenario
+  </ion-button>
+
+  <h2 class="section-title">Theme</h2>
+  <ion-segment class="chips" [value]="store.settings().theme" (ionChange)="setTheme($event.detail.value)">
+    <ion-segment-button value="light"><ion-label>Light</ion-label></ion-segment-button>
+    <ion-segment-button value="dark"><ion-label>Dark</ion-label></ion-segment-button>
+    <ion-segment-button value="system"><ion-label>System</ion-label></ion-segment-button>
+  </ion-segment>
+
+  <span class="muted">Lens Mobile · version 1.0.0</span>
 </ion-content>

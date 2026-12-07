@@ -1,7 +1,11 @@
-section {
-  padding: 8px 16px 16px;
+.chart-card {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--lens-border);
+  border-radius: 8px;
 }
 h3 {
-  margin: 8px 0;
-  font-size: 15px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 400;
 }

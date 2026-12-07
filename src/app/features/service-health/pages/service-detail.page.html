@@ -5,16 +5,15 @@
     </ion-buttons>
     <ion-title>{{ service() }}</ion-title>
   </ion-toolbar>
-  <ion-toolbar>
-    <ion-segment [value]="range()" (ionChange)="range.set($any($event.detail.value))">
-      <ion-segment-button value="15m"><ion-label>15 min</ion-label></ion-segment-button>
-      <ion-segment-button value="1h"><ion-label>1 h</ion-label></ion-segment-button>
-      <ion-segment-button value="24h"><ion-label>24 h</ion-label></ion-segment-button>
-    </ion-segment>
-  </ion-toolbar>
 </ion-header>
 
 <ion-content>
+  <ion-segment class="chips" [value]="range()" (ionChange)="range.set($any($event.detail.value))">
+    <ion-segment-button value="15m"><ion-label>15 min</ion-label></ion-segment-button>
+    <ion-segment-button value="1h"><ion-label>1 h</ion-label></ion-segment-button>
+    <ion-segment-button value="24h"><ion-label>24 h</ion-label></ion-segment-button>
+  </ion-segment>
+
   @if (points.error()) {
     <div class="ion-padding ion-text-center">
       <ion-text color="danger"><p>Could not load the metrics.</p></ion-text>
@@ -25,36 +24,33 @@
   } @else if (series().length === 0) {
     <p class="ion-padding ion-text-center">No traffic in this range.</p>
   } @else {
-    <section>
-      <h3>Rate</h3>
+    <section class="chart-card">
+      <h3>Requests per minute</h3>
       <app-line-chart [series]="rateChart()" unit="req/min" ariaLabel="Requests per minute" />
     </section>
-    <section>
-      <h3>Errors</h3>
+    <section class="chart-card">
+      <h3>Errors per minute</h3>
       <app-line-chart [series]="errorChart()" unit="errors/min" ariaLabel="Errors per minute" />
     </section>
-    <section>
-      <h3>Latency</h3>
+    <section class="chart-card">
+      <h3>Latency p50 / p90 / p99</h3>
       <app-line-chart [series]="latencyChart()" unit="ms" ariaLabel="Latency percentiles" />
     </section>
 
-    <ion-list>
-      <ion-list-header><ion-label>Slowest operations (p99)</ion-label></ion-list-header>
+    <h2 class="section-title">Slowest operations (p99)</h2>
+    <ion-list class="card-list">
       @for (op of topOperations(); track op.name) {
-        <ion-item>
+        <ion-item lines="none">
+          <span slot="start" class="status-dot" [class.strong]="$first"></span>
           <ion-label>
-            <h3>{{ op.name }}</h3>
-            <p>{{ op.requestCount }} requests</p>
+            <h2>{{ op.name }}</h2>
+            <p>{{ op.requestCount | number }} requests</p>
           </ion-label>
-          <ion-label slot="end">{{ op.p99Ns / NS_PER_MS | number: '1.0-1' }} ms</ion-label>
+          <span slot="end" class="end-value">p99 {{ op.p99Ns / NS_PER_MS | number: '1.0-1' }} ms</span>
         </ion-item>
       }
     </ion-list>
   }
 
-  <div class="ion-padding">
-    <ion-button expand="block" routerLink="/tabs/traces" [queryParams]="{ service: service() }">
-      View traces
-    </ion-button>
-  </div>
+  <ion-button expand="block" routerLink="/tabs/traces" [queryParams]="{ service: service() }">View traces</ion-button>
 </ion-content>

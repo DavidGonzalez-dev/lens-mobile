@@ -7,7 +7,6 @@ import {
   IonButtons,
   IonContent,
   IonHeader,
-  IonNote,
   IonSpinner,
   IonText,
   IonTitle,
@@ -16,7 +15,6 @@ import {
 
 import { SpanStatusCode, criticalPath } from '../../../telemetry/domain';
 import { TELEMETRY_REPOSITORY } from '../../../telemetry/telemetry.tokens';
-import { serviceColor } from '../service-color';
 import { buildWaterfall } from '../waterfall';
 
 const NS_PER_MS = 1_000_000;
@@ -25,7 +23,7 @@ const INDENT_PX = 12;
 /** Bars shorter than this are still drawn, so a 0.1 ms span stays tappable and visible. */
 const MIN_BAR_PCT = 0.5;
 
-/** RF-04: spans nested by parent, colored by service, critical path highlighted. */
+/** RF-04: spans nested by parent, critical path in dark bars. */
 @Component({
   selector: 'app-trace-waterfall',
   imports: [
@@ -40,7 +38,6 @@ const MIN_BAR_PCT = 0.5;
     IonButton,
     IonSpinner,
     IonText,
-    IonNote,
   ],
   styleUrl: './trace-waterfall.page.scss',
   templateUrl: './trace-waterfall.page.html',
@@ -52,7 +49,6 @@ export class TraceWaterfallPage {
   protected readonly INDENT_PX = INDENT_PX;
   protected readonly MIN_BAR_PCT = MIN_BAR_PCT;
   protected readonly SpanStatusCode = SpanStatusCode;
-  protected readonly serviceColor = serviceColor;
 
   private readonly telemetry = inject(TELEMETRY_REPOSITORY);
 
@@ -65,4 +61,5 @@ export class TraceWaterfallPage {
   protected readonly rows = computed(() => buildWaterfall(this.loadedSpans()));
   /** A Set answers "is this span critical?" without walking a list for every row. */
   protected readonly critical = computed(() => new Set(criticalPath(this.loadedSpans())));
+  protected readonly serviceCount = computed(() => new Set(this.loadedSpans().map((span) => span.service)).size);
 }

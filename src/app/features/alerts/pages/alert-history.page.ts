@@ -1,15 +1,14 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, resource } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
-  IonBackButton,
-  IonBadge,
   IonButton,
-  IonButtons,
   IonContent,
   IonHeader,
   IonItem,
   IonLabel,
   IonList,
+  IonRouterLinkWithHref,
   IonSpinner,
   IonText,
   IonTitle,
@@ -24,17 +23,16 @@ import { formatAlertValue } from '../alert-rule-form';
 @Component({
   selector: 'app-alert-history',
   imports: [
+    RouterLink,
+    IonRouterLinkWithHref,
     DatePipe,
     IonHeader,
     IonToolbar,
-    IonButtons,
-    IonBackButton,
     IonTitle,
     IonContent,
     IonList,
     IonItem,
     IonLabel,
-    IonBadge,
     IonText,
     IonButton,
     IonSpinner,

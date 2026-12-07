@@ -2,7 +2,6 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, effect, inject, input, resource, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  IonBadge,
   IonButton,
   IonContent,
   IonHeader,
@@ -12,7 +11,6 @@ import {
   IonItem,
   IonLabel,
   IonList,
-  IonNote,
   IonSegment,
   IonSegmentButton,
   IonSelect,
@@ -51,14 +49,13 @@ const NS_PER_MS = 1_000_000;
     IonSelectOption,
     IonSegment,
     IonSegmentButton,
-    IonBadge,
-    IonNote,
     IonText,
     IonButton,
     IonSpinner,
     IonInfiniteScroll,
     IonInfiniteScrollContent,
   ],
+  styleUrl: './trace-search.page.scss',
   templateUrl: './trace-search.page.html',
 })
 export class TraceSearchPage {

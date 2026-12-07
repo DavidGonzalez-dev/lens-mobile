@@ -8,7 +8,8 @@ svg {
   display: block;
   width: 100%;
   height: 120px;
-  border-bottom: 1px solid var(--ion-color-step-200, #444);
+  background: var(--lens-surface);
+  border-radius: 4px;
 }
 polyline {
   fill: none;

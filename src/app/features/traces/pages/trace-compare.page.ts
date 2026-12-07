@@ -7,7 +7,6 @@ import {
   IonButtons,
   IonContent,
   IonHeader,
-  IonNote,
   IonSpinner,
   IonText,
   IonTitle,
@@ -16,7 +15,6 @@ import {
 
 import { TELEMETRY_DATA_VERSION, TELEMETRY_REPOSITORY } from '../../../telemetry/telemetry.tokens';
 import { loadComparison } from '../load-comparison';
-import { serviceColor } from '../service-color';
 
 const NS_PER_MS = 1_000_000;
 
@@ -35,7 +33,6 @@ const NS_PER_MS = 1_000_000;
     IonButton,
     IonSpinner,
     IonText,
-    IonNote,
   ],
   styleUrl: './trace-compare.page.scss',
   templateUrl: './trace-compare.page.html',
@@ -45,7 +42,6 @@ export class TraceComparePage {
   readonly traceId = input.required<string>();
 
   protected readonly NS_PER_MS = NS_PER_MS;
-  protected readonly serviceColor = serviceColor;
 
   private readonly telemetry = inject(TELEMETRY_REPOSITORY);
   private readonly dataVersion = inject(TELEMETRY_DATA_VERSION);
@@ -57,7 +53,7 @@ export class TraceComparePage {
 
   protected readonly result = computed(() => (this.comparison.hasValue() ? this.comparison.value() : null));
 
-  /** The two cards, slow first. */
+  /** The two legend entries, slow first. */
   protected readonly sides = computed(() => {
     const pair = this.result()?.pair;
     if (!pair) {

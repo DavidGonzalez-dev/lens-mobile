@@ -1,14 +1,15 @@
 <ion-header>
   <ion-toolbar>
     <ion-title>Alerts</ion-title>
-    <ion-buttons slot="end">
-      <ion-button routerLink="history">History</ion-button>
-      <ion-button routerLink="new">New</ion-button>
-    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
+  <nav class="segmented" aria-label="Alerts sections">
+    <a class="selected" aria-current="page">Rules</a>
+    <a routerLink="history">History</a>
+  </nav>
+
   @if (rules.error()) {
     <div class="ion-padding ion-text-center">
       <ion-text color="danger"><p>Could not load the rules.</p></ion-text>
@@ -17,14 +18,13 @@
   } @else if (!rules.hasValue()) {
     <div class="ion-padding ion-text-center"><ion-spinner /></div>
   } @else if (rules.value().length === 0) {
-    <div class="ion-padding ion-text-center">
-      <p>No alert rules yet.</p>
-      <ion-button routerLink="new">Create one</ion-button>
-    </div>
+    <p class="ion-padding ion-text-center">No alert rules yet. Tap + to create one.</p>
   } @else {
-    <ion-list>
+    <ion-list class="card-list">
       @for (item of rules.value(); track item.rule.id) {
-        <ion-item [routerLink]="[item.rule.id, 'edit']" detail>
+        @let firing = item.rule.enabled && item.rule.status === AlertStatus.FIRING;
+        <ion-item [routerLink]="[item.rule.id, 'edit']" detail lines="none">
+          <span slot="start" class="status-dot" [class.strong]="firing"></span>
           <ion-label>
             <h2>{{ item.rule.name }}</h2>
             <p>
@@ -33,15 +33,17 @@
             </p>
             <p>Now: {{ formatAlertValue(item.rule.aggregate, item.value) }}</p>
           </ion-label>
-          @if (!item.rule.enabled) {
-            <ion-note slot="end">Disabled</ion-note>
-          } @else {
-            <ion-badge slot="end" [color]="item.rule.status === AlertStatus.FIRING ? 'danger' : 'success'">
-              {{ item.rule.status === AlertStatus.FIRING ? 'FIRING' : 'OK' }}
-            </ion-badge>
-          }
+          <span slot="end" class="end-value" [class.firing]="firing">
+            {{ !item.rule.enabled ? 'Disabled' : firing ? 'FIRING' : 'OK' }}
+          </span>
         </ion-item>
       }
     </ion-list>
   }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="new" aria-label="New rule">
+      <ion-icon name="add" aria-hidden="true" />
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>

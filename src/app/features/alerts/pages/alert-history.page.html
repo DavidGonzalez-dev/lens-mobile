@@ -1,13 +1,15 @@
 <ion-header>
   <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/alerts" />
-    </ion-buttons>
-    <ion-title>History</ion-title>
+    <ion-title>Alerts</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
+  <nav class="segmented" aria-label="Alerts sections">
+    <a routerLink="/tabs/alerts" routerDirection="back">Rules</a>
+    <a class="selected" aria-current="page">History</a>
+  </nav>
+
   @if (history.error()) {
     <div class="ion-padding ion-text-center">
       <ion-text color="danger"><p>Could not load the history.</p></ion-text>
@@ -18,18 +20,16 @@
   } @else if (history.value().length === 0) {
     <p class="ion-padding ion-text-center">No alert has fired yet.</p>
   } @else {
-    <ion-list>
+    <ion-list class="card-list">
       @for (entry of history.value(); track entry.transition.id) {
-        <ion-item>
+        @let fired = entry.transition.toStatus === AlertStatus.FIRING;
+        <ion-item lines="none">
+          <span slot="start" class="status-dot" [class.strong]="fired"></span>
           <ion-label>
             <h2>{{ entry.ruleName }}</h2>
-            <p>{{ entry.transition.tsMs | date: 'dd/MM HH:mm:ss' }} · measured {{ entry.value }}</p>
+            <p>{{ fired ? 'ok → FIRED' : 'firing → RESOLVED' }} · {{ entry.transition.tsMs | date: 'dd/MM HH:mm' }}</p>
           </ion-label>
-          @if (entry.transition.toStatus === AlertStatus.FIRING) {
-            <ion-badge slot="end" color="danger">FIRED</ion-badge>
-          } @else {
-            <ion-badge slot="end" color="success">RESOLVED</ion-badge>
-          }
+          <span slot="end" class="end-value">{{ entry.value }}</span>
         </ion-item>
       }
     </ion-list>

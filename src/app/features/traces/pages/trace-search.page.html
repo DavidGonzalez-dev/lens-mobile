@@ -5,46 +5,57 @@
 </ion-header>
 
 <ion-content>
-  <ion-list>
-    <ion-item>
-      <ion-select
-        label="Service"
-        interface="popover"
-        [value]="filters().service"
-        (ionChange)="setFilter('service', $event.detail.value)"
-      >
-        <ion-select-option value="">Any</ion-select-option>
-        @for (service of serviceNames(); track service) {
-          <ion-select-option [value]="service">{{ service }}</ion-select-option>
-        }
-      </ion-select>
-    </ion-item>
-    <ion-item>
+  <label class="field-label" for="trace-service">Service</label>
+  <ion-select
+    id="trace-service"
+    class="field"
+    fill="outline"
+    aria-label="Service"
+    interface="popover"
+    [value]="filters().service"
+    (ionChange)="setFilter('service', $event.detail.value)"
+  >
+    <ion-select-option value="">Any</ion-select-option>
+    @for (service of serviceNames(); track service) {
+      <ion-select-option [value]="service">{{ service }}</ion-select-option>
+    }
+  </ion-select>
+
+  <div class="two-fields">
+    <div>
+      <label class="field-label" for="trace-operation">Operation</label>
       <ion-input
-        label="Operation"
+        id="trace-operation"
+        class="field"
+        fill="outline"
+        aria-label="Operation"
         placeholder="e.g. charge card"
         [value]="filters().operation"
         (ionChange)="setFilter('operation', $event.detail.value ?? '')"
       />
-    </ion-item>
-    <ion-item>
+    </div>
+    <div>
+      <label class="field-label" for="trace-min-duration">Min duration (ms)</label>
       <ion-input
-        label="Min duration (ms)"
+        id="trace-min-duration"
+        class="field"
+        fill="outline"
+        aria-label="Min duration (ms)"
         type="number"
         inputmode="numeric"
         min="0"
         [value]="filters().minDurationMs"
         (ionChange)="setFilter('minDurationMs', toNumberOrNull($event.detail.value))"
       />
-    </ion-item>
-  </ion-list>
+    </div>
+  </div>
 
-  <ion-segment [value]="filters().status" (ionChange)="setFilter('status', $any($event.detail.value))">
+  <ion-segment class="chips" [value]="filters().status" (ionChange)="setFilter('status', $any($event.detail.value))">
     <ion-segment-button value="all"><ion-label>All</ion-label></ion-segment-button>
-    <ion-segment-button value="error"><ion-label>Errors</ion-label></ion-segment-button>
+    <ion-segment-button value="error"><ion-label>With errors</ion-label></ion-segment-button>
     <ion-segment-button value="ok"><ion-label>OK</ion-label></ion-segment-button>
   </ion-segment>
-  <ion-segment [value]="filters().range" (ionChange)="setFilter('range', $any($event.detail.value))">
+  <ion-segment class="chips" [value]="filters().range" (ionChange)="setFilter('range', $any($event.detail.value))">
     <ion-segment-button value="15m"><ion-label>15 min</ion-label></ion-segment-button>
     <ion-segment-button value="1h"><ion-label>1 h</ion-label></ion-segment-button>
     <ion-segment-button value="24h"><ion-label>24 h</ion-label></ion-segment-button>
@@ -61,23 +72,22 @@
   } @else if (traces().length === 0) {
     <p class="ion-padding ion-text-center">No traces match these filters.</p>
   } @else {
-    <ion-list>
+    <span class="muted">{{ traces().length }} traces{{ hasMore() ? ' · scroll for more' : '' }}</span>
+    <ion-list class="card-list">
       @for (trace of traces(); track trace.traceId) {
-        <ion-item [routerLink]="trace.traceId" detail>
+        <ion-item [routerLink]="trace.traceId" detail lines="none">
+          <span slot="start" class="status-dot" [class.strong]="trace.hasError"></span>
           <ion-label>
-            <h2>{{ trace.rootService }} · {{ trace.rootName }}</h2>
+            <h2>{{ trace.rootName }}</h2>
             <p>
-              {{ trace.startMs | date: 'HH:mm:ss' }} · {{ trace.durationNs / NS_PER_MS | number: '1.0-0' }} ms ·
-              {{ trace.spanCount }} spans
+              {{ trace.rootService }} · {{ trace.startMs | date: 'HH:mm:ss' }} · {{ trace.spanCount }} spans
+              {{ trace.hasError ? '· error' : '' }}
             </p>
           </ion-label>
-          @if (trace.hasError) {
-            <ion-badge slot="end" color="danger">error</ion-badge>
-          }
+          <span slot="end" class="end-value">{{ trace.durationNs / NS_PER_MS | number: '1.0-0' }} ms</span>
         </ion-item>
       }
     </ion-list>
-    <ion-note class="ion-padding">{{ traces().length }} traces{{ hasMore() ? ' (scroll for more)' : '' }}</ion-note>
   }
 
   <ion-infinite-scroll [disabled]="!hasMore() || loading()" (ionInfinite)="loadNextPage($event)">

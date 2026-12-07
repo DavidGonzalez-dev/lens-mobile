@@ -3,7 +3,7 @@
     <ion-buttons slot="start">
       <ion-back-button [defaultHref]="'/tabs/traces/' + traceId()" />
     </ion-buttons>
-    <ion-title>Compare</ion-title>
+    <ion-title>Compare traces</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -23,42 +23,52 @@
     </p>
   } @else {
     @let pair = result()!.pair!;
-    <ion-note class="operation">{{ pair.slow.rootService }} · {{ pair.slow.rootName }}</ion-note>
+    @let scaleNs = pair.slow.durationNs > 0 ? pair.slow.durationNs : 1;
+    <span class="muted">{{ pair.slow.rootService }} · {{ pair.slow.rootName }}</span>
 
-    <div class="cards">
+    <div class="legend">
       @for (side of sides(); track side.kind) {
         <a class="card" [class]="side.kind" [routerLink]="['/tabs/traces', side.trace.traceId]">
-          <span class="label">{{ side.kind }}{{ side.trace.traceId === traceId() ? ' · this trace' : '' }}</span>
-          <span class="duration">{{ side.trace.durationNs / NS_PER_MS | number: '1.0-1' }} ms</span>
-          <small>{{ side.trace.spanCount }} spans{{ side.trace.hasError ? ' · error' : '' }}</small>
+          <span class="swatch"></span>
+          {{ side.kind === 'slow' ? 'Slow' : 'Fast' }} trace {{ side.trace.traceId.slice(0, 4) }}…{{
+            side.trace.traceId.slice(-4)
+          }}
+          ({{ side.trace.durationNs / NS_PER_MS | number: '1.0-1' }} ms){{
+            side.trace.traceId === traceId() ? ' · this trace' : ''
+          }}
         </a>
       }
     </div>
 
-    <p class="total">
-      The slow trace took
-      <strong>{{ (pair.slow.durationNs - pair.fast.durationNs) / NS_PER_MS | number: '1.0-1' }} ms more</strong>
+    @if (result()!.diffs[0]; as biggest) {
+      <div class="surface-box">
+        <span class="box-label">Biggest difference</span>
+        <span class="biggest">
+          {{ biggest.name }} ({{ biggest.service }}): {{ biggest.deltaNs > 0 ? '+' : ''
+          }}{{ biggest.deltaNs / NS_PER_MS | number: '1.0-1' }} ms
+        </span>
+      </div>
+    }
+
+    <p class="muted">
+      In total the slow trace took
+      {{ (pair.slow.durationNs - pair.fast.durationNs) / NS_PER_MS | number: '1.0-1' }} ms more
       @if (pair.fast.durationNs > 0) {
         ({{ pair.slow.durationNs / pair.fast.durationNs | number: '1.0-1' }}× slower).
       }
     </p>
 
-    <div class="row head">
-      <span>Span</span>
-      <span class="num">Slow</span>
-      <span class="num">Fast</span>
-      <span class="num">Δ ms</span>
-    </div>
     @for (diff of result()!.diffs; track $index) {
       <div class="row">
-        <span class="name">
-          {{ diff.name }}
-          <small><span class="dot" [style.background]="serviceColor(diff.service)"></span>{{ diff.service }}</small>
+        <span class="name"
+          >{{ diff.name }} <small>· {{ diff.service }}</small></span
+        >
+        <span class="bars">
+          <span class="bar slow" [style.width.%]="((diff.slowNs ?? 0) / scaleNs) * 100"></span>
+          <span class="bar fast" [style.width.%]="((diff.fastNs ?? 0) / scaleNs) * 100"></span>
         </span>
-        <span class="num">{{ diff.slowNs === null ? '—' : (diff.slowNs / NS_PER_MS | number: '1.0-1') }}</span>
-        <span class="num">{{ diff.fastNs === null ? '—' : (diff.fastNs / NS_PER_MS | number: '1.0-1') }}</span>
-        <span class="num" [class.worse]="diff.deltaNs > 0" [class.better]="diff.deltaNs < 0">
-          {{ diff.deltaNs > 0 ? '+' : '' }}{{ diff.deltaNs / NS_PER_MS | number: '1.0-1' }}
+        <span class="delta" [class.better]="diff.deltaNs < 0">
+          {{ diff.deltaNs > 0 ? '+' : '' }}{{ diff.deltaNs / NS_PER_MS | number: '1.0-1' }} ms
         </span>
       </div>
     }

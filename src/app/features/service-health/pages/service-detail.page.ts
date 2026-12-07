@@ -10,7 +10,6 @@ import {
   IonItem,
   IonLabel,
   IonList,
-  IonListHeader,
   IonSegment,
   IonSegmentButton,
   IonSpinner,
@@ -42,7 +41,6 @@ const NS_PER_MS = 1_000_000;
     IonSegmentButton,
     IonLabel,
     IonList,
-    IonListHeader,
     IonItem,
     IonText,
     IonSpinner,
@@ -73,7 +71,7 @@ export class ServiceDetailPage {
   protected readonly topOperations = computed(() => topOperationsByLatency(this.loadedPoints()));
 
   protected readonly rateChart = computed<ChartSeries[]>(() => [
-    { label: 'requests', color: 'var(--ion-color-primary)', values: this.series().map((m) => m.requestCount) },
+    { label: 'requests', color: 'var(--lens-bar-strong)', values: this.series().map((m) => m.requestCount) },
   ]);
   protected readonly errorChart = computed<ChartSeries[]>(() => [
     { label: 'errors', color: 'var(--ion-color-danger)', values: this.series().map((m) => m.errorCount) },

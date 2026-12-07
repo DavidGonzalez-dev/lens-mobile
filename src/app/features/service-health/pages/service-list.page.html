@@ -2,22 +2,26 @@
   <ion-toolbar>
     <ion-title>Services</ion-title>
   </ion-toolbar>
-  <ion-toolbar>
-    <ion-segment [value]="range()" (ionChange)="range.set($any($event.detail.value))">
-      <ion-segment-button value="15m"><ion-label>15 min</ion-label></ion-segment-button>
-      <ion-segment-button value="1h"><ion-label>1 h</ion-label></ion-segment-button>
-      <ion-segment-button value="24h"><ion-label>24 h</ion-label></ion-segment-button>
-    </ion-segment>
-  </ion-toolbar>
-  <ion-toolbar>
-    <ion-segment [value]="sortBy()" (ionChange)="sortBy.set($any($event.detail.value))">
-      <ion-segment-button value="errors"><ion-label>Errors</ion-label></ion-segment-button>
-      <ion-segment-button value="latency"><ion-label>Latency</ion-label></ion-segment-button>
-    </ion-segment>
-  </ion-toolbar>
 </ion-header>
 
 <ion-content>
+  <ion-segment class="chips" [value]="range()" (ionChange)="range.set($any($event.detail.value))">
+    <ion-segment-button value="15m"><ion-label>15 min</ion-label></ion-segment-button>
+    <ion-segment-button value="1h"><ion-label>1 h</ion-label></ion-segment-button>
+    <ion-segment-button value="24h"><ion-label>24 h</ion-label></ion-segment-button>
+  </ion-segment>
+
+  <ion-select
+    class="sort"
+    label="Sort by:"
+    interface="popover"
+    [value]="sortBy()"
+    (ionChange)="sortBy.set($event.detail.value)"
+  >
+    <ion-select-option value="errors">% error</ion-select-option>
+    <ion-select-option value="latency">p99 latency</ion-select-option>
+  </ion-select>
+
   @if (services.error()) {
     <div class="ion-padding ion-text-center">
       <ion-text color="danger"><p>Could not load the services.</p></ion-text>
@@ -28,21 +32,18 @@
   } @else if (sorted().length === 0) {
     <p class="ion-padding ion-text-center">No traffic in this range.</p>
   } @else {
-    <ion-list>
+    <ion-list class="card-list">
       @for (service of sorted(); track service.service) {
-        <ion-item [routerLink]="service.service" detail>
+        <ion-item [routerLink]="service.service" detail lines="none">
+          <span slot="start" class="status-dot" [class]="health(service.errorRate)"></span>
           <ion-label>
             <h2>{{ service.service }}</h2>
-            <p>
-              {{ service.rps | number: '1.2-2' }} req/s ·
-              <ion-text [color]="service.errorRate > 0 ? 'danger' : undefined">
-                {{ service.errorRate | percent: '1.1-1' }} errors
-              </ion-text>
-              · p99 {{ service.p99Ns / NS_PER_MS | number: '1.0-0' }} ms
-            </p>
+            <p>{{ service.rps * 60 | number: '1.0-0' }} req/min · {{ service.errorRate | percent: '1.1-1' }} error</p>
           </ion-label>
+          <span slot="end" class="end-value">p99 {{ service.p99Ns / NS_PER_MS | number: '1.0-0' }} ms</span>
         </ion-item>
       }
     </ion-list>
+    <p class="muted">Dot: red = critical (≥ 5 % errors), yellow = warning (≥ 1 %), green = normal.</p>
   }
 </ion-content>

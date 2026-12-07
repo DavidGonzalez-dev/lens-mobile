@@ -16,65 +16,60 @@
   } @else if (spans.isLoading()) {
     <div class="ion-padding ion-text-center"><ion-spinner /></div>
   } @else if (span(); as span) {
-    <ion-list>
-      <ion-list-header><ion-label>Overview</ion-label></ion-list-header>
-      <ion-item>
-        <ion-label class="key">Service</ion-label>
-        <ion-label class="value">{{ span.service }}</ion-label>
-      </ion-item>
-      <ion-item>
-        <ion-label class="key">Kind</ion-label>
-        <ion-label class="value">{{ span.kind }}</ion-label>
-      </ion-item>
-      <ion-item>
-        <ion-label class="key">Start</ion-label>
-        <ion-label class="value">{{ span.startMs | date: 'HH:mm:ss.SSS' }}</ion-label>
-      </ion-item>
-      <ion-item>
-        <ion-label class="key">Duration</ion-label>
-        <ion-label class="value">{{ span.durationNs / NS_PER_MS | number: '1.0-2' }} ms</ion-label>
-      </ion-item>
-      <ion-item>
-        <ion-label class="key">Status</ion-label>
-        <ion-badge slot="end" [color]="span.statusCode === SpanStatusCode.ERROR ? 'danger' : 'success'">
-          {{ span.statusCode }}
-        </ion-badge>
-      </ion-item>
-      @if (span.statusMessage) {
-        <ion-item>
-          <ion-label class="key">Message</ion-label>
-          <ion-label class="value" color="danger">
-            <app-expandable-text [text]="span.statusMessage" />
-          </ion-label>
-        </ion-item>
-      }
-    </ion-list>
+    <div class="kv">
+      <span class="key">Service</span><span class="value">{{ span.service }}</span>
+    </div>
+    <div class="kv">
+      <span class="key">Kind</span><span class="value">{{ span.kind }}</span>
+    </div>
+    <div class="kv">
+      <span class="key">Start</span><span class="value">{{ span.startMs | date: 'HH:mm:ss.SSS' }}</span>
+    </div>
+    <div class="kv">
+      <span class="key">Duration</span>
+      <span class="value">{{ span.durationNs / NS_PER_MS | number: '1.0-2' }} ms</span>
+    </div>
+    <div class="kv">
+      <span class="key">Status</span>
+      <span class="value" [class.error]="span.statusCode === SpanStatusCode.ERROR">{{ span.statusCode }}</span>
+    </div>
+    <div class="kv">
+      <span class="key">Span ID</span>
+      <span class="value">{{ span.spanId.slice(0, 4) }}…{{ span.spanId.slice(-4) }}</span>
+    </div>
 
-    <ion-list>
-      <ion-list-header><ion-label>Attributes</ion-label></ion-list-header>
-      @for (row of attributes(); track row.key) {
-        <ion-item>
-          <ion-label class="key">{{ row.key }}</ion-label>
-          <ion-label class="value"><app-expandable-text [text]="row.value" /></ion-label>
-        </ion-item>
-      } @empty {
-        <ion-item><ion-label>No attributes.</ion-label></ion-item>
-      }
-    </ion-list>
+    @if (span.statusMessage) {
+      <div class="surface-box">
+        <span class="box-label">Error message</span>
+        <app-expandable-text [text]="span.statusMessage" />
+      </div>
+    }
 
-    <ion-list>
-      <ion-list-header><ion-label>Events</ion-label></ion-list-header>
+    <h2 class="section-title">Attributes</h2>
+    @for (row of attributes(); track row.key) {
+      <div class="kv">
+        <span class="key">{{ row.key }}</span>
+        <span class="value"><app-expandable-text [text]="row.value" /></span>
+      </div>
+    } @empty {
+      <span class="muted">No attributes.</span>
+    }
+
+    <h2 class="section-title">Events ({{ span.events.length }})</h2>
+    <ion-list class="card-list">
       @for (event of span.events; track $index) {
-        <ion-item>
-          <ion-label>
-            <h3>{{ event.name }} · +{{ event.timestampMs - span.startMs | number: '1.0-2' }} ms</h3>
+        <ion-item lines="none">
+          <span slot="start" class="status-dot" [class.strong]="event.name === 'exception'"></span>
+          <ion-label class="ion-text-wrap">
+            <h2>{{ event.name }}</h2>
+            <p>t = +{{ event.timestampMs - span.startMs | number: '1.0-2' }} ms from the start</p>
             @for (row of toAttributeRows(event.attributes); track row.key) {
               <p>{{ row.key }}: <app-expandable-text [text]="row.value" /></p>
             }
           </ion-label>
         </ion-item>
       } @empty {
-        <ion-item><ion-label>No events.</ion-label></ion-item>
+        <span class="muted">No events.</span>
       }
     </ion-list>
   } @else {

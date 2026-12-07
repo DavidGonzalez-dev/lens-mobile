@@ -2,7 +2,6 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, input, resource } from '@angular/core';
 import {
   IonBackButton,
-  IonBadge,
   IonButton,
   IonButtons,
   IonContent,
@@ -10,7 +9,6 @@ import {
   IonItem,
   IonLabel,
   IonList,
-  IonListHeader,
   IonSpinner,
   IonText,
   IonTitle,
@@ -38,10 +36,8 @@ const NS_PER_MS = 1_000_000;
     IonTitle,
     IonContent,
     IonList,
-    IonListHeader,
     IonItem,
     IonLabel,
-    IonBadge,
     IonText,
     IonButton,
     IonSpinner,

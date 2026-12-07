@@ -3,10 +3,7 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/tabs/traces" />
     </ion-buttons>
-    <ion-title>Trace</ion-title>
-    <ion-buttons slot="end">
-      <ion-button routerLink="compare">Compare</ion-button>
-    </ion-buttons>
+    <ion-title>Trace {{ traceId().slice(0, 4) }}…{{ traceId().slice(-4) }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -21,10 +18,21 @@
   } @else if (rows().length === 0) {
     <p class="ion-padding ion-text-center">This trace has no spans.</p>
   } @else {
-    <ion-note class="summary">
-      {{ rows()[0].span.name }} · {{ rows()[0].span.durationNs / NS_PER_MS | number: '1.0-1' }} ms · {{ rows().length }}
-      spans · bold = critical path
-    </ion-note>
+    @let totalMs = rows()[0].span.durationNs / NS_PER_MS;
+    <span class="muted">
+      {{ rows()[0].span.name }} · {{ rows().length }} spans · {{ totalMs | number: '1.0-1' }} ms ·
+      {{ serviceCount() }} services
+    </span>
+    <span class="muted">Dark bar = critical path · gray = other spans</span>
+
+    <div class="axis">
+      <span></span>
+      <span class="ticks">
+        <span>0 ms</span>
+        <span>{{ totalMs / 2 | number: '1.0-0' }} ms</span>
+        <span>{{ totalMs | number: '1.0-0' }} ms</span>
+      </span>
+    </div>
 
     @for (row of rows(); track row.span.spanId) {
       <a
@@ -33,19 +41,21 @@
         [class.critical]="critical().has(row.span.spanId)"
         [class.error]="row.span.statusCode === SpanStatusCode.ERROR"
       >
-        <span class="name" [style.padding-left.px]="row.depth * INDENT_PX">
-          {{ row.span.name }}
-          <small>{{ row.span.service }} · {{ row.span.durationNs / NS_PER_MS | number: '1.0-1' }} ms</small>
-        </span>
+        <span class="name" [style.padding-left.px]="row.depth * INDENT_PX">{{ row.span.name }}</span>
         <span class="track">
           <span
             class="bar"
             [style.left.%]="row.offsetPct"
             [style.width.%]="row.widthPct < MIN_BAR_PCT ? MIN_BAR_PCT : row.widthPct"
-            [style.background]="serviceColor(row.span.service)"
           ></span>
+          <small class="duration" [style.left.%]="row.offsetPct > 70 ? 70 : row.offsetPct">
+            {{ row.span.durationNs / NS_PER_MS | number: '1.0-1' }} ms
+          </small>
         </span>
       </a>
     }
+
+    <span class="muted hint">Tap a span to open its details.</span>
+    <ion-button expand="block" routerLink="compare">Compare with a fast trace</ion-button>
   }
 </ion-content>

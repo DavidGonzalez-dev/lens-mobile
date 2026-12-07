@@ -35,3 +35,250 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 @import '@ionic/angular/css/palettes/dark.class.css';
 /* @import '@ionic/angular/css/palettes/dark.system.css'; (theme chosen in Settings instead) */
+
+
+/*
+ * Lens look (wireframes)
+ * ----------------------------------------------------------------------------
+ * Grayscale, bordered cards, pill chips. Colors come from the --lens-* tokens
+ * in theme/variables.scss, so the dark theme follows by itself.
+ */
+
+ion-content {
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+/* App bar: flat, with a thin divider instead of a shadow. */
+ion-header.header-md {
+  box-shadow: none;
+}
+ion-header ion-toolbar {
+  --background: var(--ion-background-color, #fff);
+  --min-height: 56px;
+}
+ion-header ion-toolbar:last-of-type {
+  border-bottom: 1px solid var(--lens-divider);
+}
+ion-title {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* Tab bar: gray icons, the selected tab in bold. */
+ion-tab-bar {
+  --background: var(--ion-background-color, #fff);
+  --border: 1px solid var(--lens-divider);
+  --color: var(--lens-text-muted);
+  --color-selected: var(--ion-text-color, #000);
+  height: 64px;
+}
+ion-tab-button.tab-selected ion-label {
+  font-weight: 700;
+}
+
+/* Buttons: rounded, no shadow, no capitals. */
+ion-button {
+  --border-radius: 8px;
+  --box-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+ion-button[expand='block'] {
+  min-height: 44px;
+  margin: 0 0 12px;
+}
+ion-button[fill='outline'] {
+  --border-width: 1.5px;
+  --border-color: var(--ion-color-primary);
+  --color: var(--ion-text-color, #000);
+}
+
+/* A list of bordered cards: services, operations, traces, rules, events. */
+ion-list.card-list {
+  background: transparent;
+  padding: 0;
+}
+.card-list ion-item {
+  --background: transparent;
+  --border-color: var(--lens-border);
+  --border-width: 1px;
+  --border-style: solid;
+  --border-radius: 8px;
+  --inner-border-width: 0;
+  --min-height: 64px;
+  --padding-start: 16px;
+  --inner-padding-end: 12px;
+  --detail-icon-color: var(--lens-text-muted);
+  margin-bottom: 12px;
+}
+.card-list ion-item h2 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 2px;
+}
+.card-list ion-item p {
+  font-size: 13px;
+  color: var(--lens-text-muted);
+}
+.card-list .end-value {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  margin-inline-start: 8px;
+}
+
+/* Status dot at the start of a card: dark = critical, gray = warning, light = normal. */
+.status-dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-inline-end: 16px;
+  background: var(--lens-bar-soft);
+}
+.status-dot.strong {
+  background: var(--lens-bar-strong);
+}
+.status-dot.critical {
+  background: var(--ion-color-danger);
+}
+.status-dot.warning {
+  background: var(--ion-color-warning);
+}
+.status-dot.ok {
+  background: var(--ion-color-success);
+}
+
+/* Pill chips (time range, filters, theme): an ion-segment with class="chips". */
+ion-segment.chips {
+  /* Ionic lays the segment out as an equal-width grid; chips size to their text instead. */
+  display: flex;
+  width: auto;
+  background: transparent;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+ion-segment.chips ion-segment-button {
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 32px;
+  margin: 0;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  --border-radius: 16px;
+  --background: var(--lens-surface);
+  --background-checked: var(--ion-color-primary);
+  --background-hover: transparent;
+  --color: var(--ion-text-color, #000);
+  --color-checked: var(--ion-color-primary-contrast);
+  --indicator-height: 0;
+  --indicator-color: transparent;
+  border: 1px solid var(--lens-border);
+  border-radius: 16px;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+ion-segment.chips ion-segment-button::part(native) {
+  min-height: 30px;
+}
+ion-segment.chips ion-segment-button ion-label {
+  margin: 0;
+}
+
+/* Two-way switch built from links (Rules | History). */
+nav.segmented {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  border: 1.5px solid var(--ion-color-primary);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+nav.segmented a {
+  padding: 9px 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ion-text-color, #000);
+  text-decoration: none;
+}
+nav.segmented a.selected {
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+}
+
+/* Form field: a small label above an outlined box. */
+.field-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--lens-text-muted);
+}
+ion-input.field,
+ion-select.field {
+  --border-color: var(--lens-border);
+  --border-radius: 6px;
+  --highlight-color-focused: var(--ion-color-primary);
+  min-height: 48px;
+  margin-bottom: 12px;
+}
+
+/* Text helpers. */
+.section-title {
+  margin: 16px 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.muted {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--lens-text-muted);
+}
+
+/* Gray box: error message, biggest difference, chart frame. */
+.surface-box {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--lens-border);
+  border-radius: 8px;
+  background: var(--lens-surface);
+}
+.surface-box .box-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Key / value row (span detail). */
+.kv {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.kv .key {
+  color: var(--lens-text-muted);
+  word-break: break-all;
+}
+.kv .value {
+  word-break: break-word;
+  font-variant-numeric: tabular-nums;
+}
+
+ion-fab-button {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+}

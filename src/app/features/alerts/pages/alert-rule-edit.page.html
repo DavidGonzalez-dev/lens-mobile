@@ -18,92 +18,98 @@
   } @else if (ruleId() && !data.value().rule) {
     <p class="ion-padding ion-text-center">This rule does not exist.</p>
   } @else {
-    <ion-list>
-      <ion-item>
-        <ion-input
-          label="Name"
-          labelPlacement="stacked"
-          [maxlength]="60"
-          [value]="form().name"
-          (ionInput)="patch({ name: $event.detail.value ?? '' })"
-        />
-      </ion-item>
-      @if (shownErrors().name; as error) {
-        <ion-note class="error" color="danger">{{ error }}</ion-note>
+    <label class="field-label" for="rule-name">Name</label>
+    <ion-input
+      id="rule-name"
+      class="field"
+      fill="outline"
+      aria-label="Name"
+      [maxlength]="60"
+      [value]="form().name"
+      (ionInput)="patch({ name: $event.detail.value ?? '' })"
+    />
+    @if (shownErrors().name; as error) {
+      <ion-note class="error" color="danger">{{ error }}</ion-note>
+    }
+
+    <label class="field-label" for="rule-service">Service</label>
+    <ion-select
+      id="rule-service"
+      class="field"
+      fill="outline"
+      aria-label="Service"
+      placeholder="Pick a service"
+      [value]="form().service"
+      (ionChange)="patch({ service: $event.detail.value })"
+    >
+      @for (service of data.value().services; track service) {
+        <ion-select-option [value]="service">{{ service }}</ion-select-option>
       }
+    </ion-select>
+    @if (shownErrors().service; as error) {
+      <ion-note class="error" color="danger">{{ error }}</ion-note>
+    }
 
-      <ion-item>
-        <ion-select
-          label="Service"
-          labelPlacement="stacked"
-          placeholder="Pick a service"
-          [value]="form().service"
-          (ionChange)="patch({ service: $event.detail.value })"
-        >
-          @for (service of data.value().services; track service) {
-            <ion-select-option [value]="service">{{ service }}</ion-select-option>
-          }
-        </ion-select>
-      </ion-item>
-      @if (shownErrors().service; as error) {
-        <ion-note class="error" color="danger">{{ error }}</ion-note>
+    <label class="field-label" for="rule-metric">Metric</label>
+    <ion-select
+      id="rule-metric"
+      class="field"
+      fill="outline"
+      aria-label="Metric"
+      [value]="form().aggregate"
+      (ionChange)="patch({ aggregate: $event.detail.value })"
+    >
+      @for (aggregate of aggregates; track aggregate) {
+        <ion-select-option [value]="aggregate">{{ AGGREGATE_LABELS[aggregate] }}</ion-select-option>
       }
+    </ion-select>
 
-      <ion-item>
-        <ion-select
-          label="Metric"
-          labelPlacement="stacked"
-          [value]="form().aggregate"
-          (ionChange)="patch({ aggregate: $event.detail.value })"
-        >
-          @for (aggregate of aggregates; track aggregate) {
-            <ion-select-option [value]="aggregate">{{ AGGREGATE_LABELS[aggregate] }}</ion-select-option>
-          }
-        </ion-select>
-      </ion-item>
+    <label class="field-label" for="rule-threshold">Threshold: {{ AGGREGATE_LABELS[form().aggregate] }}</label>
+    <ion-input
+      id="rule-threshold"
+      class="field"
+      fill="outline"
+      type="number"
+      inputmode="decimal"
+      [attr.aria-label]="'Threshold: ' + AGGREGATE_LABELS[form().aggregate]"
+      [value]="form().threshold"
+      (ionInput)="patch({ threshold: toNumber($event.detail.value) })"
+    />
+    @if (shownErrors().threshold; as error) {
+      <ion-note class="error" color="danger">{{ error }}</ion-note>
+    }
 
-      <ion-item>
-        <ion-input
-          type="number"
-          inputmode="decimal"
-          labelPlacement="stacked"
-          [label]="'Threshold: ' + AGGREGATE_LABELS[form().aggregate]"
-          [value]="form().threshold"
-          (ionInput)="patch({ threshold: toNumber($event.detail.value) })"
-        />
-      </ion-item>
-      @if (shownErrors().threshold; as error) {
-        <ion-note class="error" color="danger">{{ error }}</ion-note>
-      }
+    <label class="field-label" for="rule-window">Time window (minutes)</label>
+    <ion-input
+      id="rule-window"
+      class="field"
+      fill="outline"
+      type="number"
+      inputmode="numeric"
+      aria-label="Time window (minutes)"
+      [value]="form().windowMin"
+      (ionInput)="patch({ windowMin: toNumber($event.detail.value) })"
+    />
+    @if (shownErrors().windowMin; as error) {
+      <ion-note class="error" color="danger">{{ error }}</ion-note>
+    }
 
-      <ion-item>
-        <ion-input
-          type="number"
-          inputmode="numeric"
-          label="Window (minutes)"
-          labelPlacement="stacked"
-          [value]="form().windowMin"
-          (ionInput)="patch({ windowMin: toNumber($event.detail.value) })"
-        />
-      </ion-item>
-      @if (shownErrors().windowMin; as error) {
-        <ion-note class="error" color="danger">{{ error }}</ion-note>
-      }
+    <ion-toggle
+      class="active-toggle"
+      justify="space-between"
+      [checked]="form().enabled"
+      (ionChange)="patch({ enabled: $event.detail.checked })"
+    >
+      Rule active
+    </ion-toggle>
 
-      <ion-item>
-        <ion-toggle [checked]="form().enabled" (ionChange)="patch({ enabled: $event.detail.checked })">
-          Enabled
-        </ion-toggle>
-      </ion-item>
-    </ion-list>
+    <span class="muted">Every field is required; the threshold and the window must be numbers.</span>
 
-    <div class="ion-padding">
-      <ion-button expand="block" [disabled]="saving()" (click)="save()">Save</ion-button>
-      @if (ruleId()) {
-        <ion-button expand="block" fill="outline" color="danger" [disabled]="saving()" (click)="confirmDelete()">
-          Delete
-        </ion-button>
-      }
-    </div>
+    <ion-button expand="block" [disabled]="saving()" (click)="save()">Save</ion-button>
+    @if (ruleId()) {
+      <ion-button expand="block" fill="outline" [disabled]="saving()" (click)="confirmDelete()">
+        Delete rule
+      </ion-button>
+    }
   }
 </ion-content>

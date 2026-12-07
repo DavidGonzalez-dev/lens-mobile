@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { IonIcon, IonLabel, IonTabBar, IonTabButton, IonTabs } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { gitNetworkOutline, notificationsOutline, pulseOutline, settingsOutline } from 'ionicons/icons';
+import { searchOutline, notificationsOutline, pulseOutline, settingsOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-tabs',
@@ -11,6 +11,6 @@ import { gitNetworkOutline, notificationsOutline, pulseOutline, settingsOutline 
 })
 export class TabsPage {
   constructor() {
-    addIcons({ pulseOutline, gitNetworkOutline, notificationsOutline, settingsOutline });
+    addIcons({ pulseOutline, searchOutline, notificationsOutline, settingsOutline });
   }
 }

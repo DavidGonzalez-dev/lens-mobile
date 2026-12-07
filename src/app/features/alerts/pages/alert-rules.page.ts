@@ -1,20 +1,22 @@
 import { Component, inject, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  IonBadge,
   IonButton,
-  IonButtons,
   IonContent,
+  IonFab,
+  IonFabButton,
   IonHeader,
+  IonIcon,
   IonItem,
   IonLabel,
   IonList,
-  IonNote,
   IonSpinner,
   IonText,
   IonTitle,
   IonToolbar,
 } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { add } from 'ionicons/icons';
 
 import { AlertStatus } from '../../../telemetry/domain';
 import { AlertMonitor } from '../alert-monitor';
@@ -24,21 +26,22 @@ import { AGGREGATE_LABELS, formatAlertValue } from '../alert-rule-form';
 @Component({
   selector: 'app-alert-rules',
   imports: [
+    IonFab,
+    IonFabButton,
+    IonIcon,
     RouterLink,
     IonHeader,
     IonToolbar,
     IonTitle,
-    IonButtons,
     IonButton,
     IonContent,
     IonList,
     IonItem,
     IonLabel,
-    IonBadge,
-    IonNote,
     IonText,
     IonSpinner,
   ],
+  styleUrl: './alert-rules.page.scss',
   templateUrl: './alert-rules.page.html',
 })
 export class AlertRulesPage {
@@ -52,6 +55,10 @@ export class AlertRulesPage {
   protected readonly rules = resource({
     loader: () => this.monitor.check(),
   });
+
+  constructor() {
+    addIcons({ add });
+  }
 
   /** Ionic keeps this page alive under the tab: re-evaluate when coming back from the editor. */
   ionViewWillEnter(): void {

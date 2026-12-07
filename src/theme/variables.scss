@@ -1,2 +1,40 @@
-// For information on how to create your own theme, please refer to:
+// Grayscale theme taken from the wireframes. danger / warning / success stay as they are:
+// they color the health dots of the services, the only color the wireframes use.
 // https://ionicframework.com/docs/theming/
+:root {
+  // Inter ships inside the app (@fontsource-variable/inter, see angular.json), so it works offline.
+  --ion-font-family: 'Inter Variable', Roboto, sans-serif;
+  --ion-dynamic-font: var(--ion-default-dynamic-font);
+
+  --ion-color-primary: #3d3d3d;
+  --ion-color-primary-rgb: 61, 61, 61;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #363636;
+  --ion-color-primary-tint: #505050;
+
+  /* Lens tokens, used by global.scss and the pages. */
+  --lens-border: #bdbdbd;
+  --lens-divider: #e0e0e0;
+  --lens-surface: #f2f2f2;
+  --lens-text-muted: #616161;
+  --lens-bar-strong: #3d3d3d;
+  --lens-bar-soft: #bdbdbd;
+}
+
+// Loaded after dark.class.css, so these win over Ionic's blue primary.
+.ion-palette-dark {
+  --ion-color-primary: #e0e0e0;
+  --ion-color-primary-rgb: 224, 224, 224;
+  --ion-color-primary-contrast: #1e1e1e;
+  --ion-color-primary-contrast-rgb: 30, 30, 30;
+  --ion-color-primary-shade: #c5c5c5;
+  --ion-color-primary-tint: #e3e3e3;
+
+  --lens-border: #4a4a4a;
+  --lens-divider: #333333;
+  --lens-surface: #262626;
+  --lens-text-muted: #a0a0a0;
+  --lens-bar-strong: #e0e0e0;
+  --lens-bar-soft: #6b6b6b;
+}

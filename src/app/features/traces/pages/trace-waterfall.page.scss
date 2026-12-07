@@ -1,45 +1,59 @@
-.summary {
-  display: block;
-  padding: 8px 16px;
-}
+.axis,
 .row {
   display: grid;
-  grid-template-columns: 45% 1fr;
-  align-items: center;
+  grid-template-columns: 38% 1fr;
   gap: 8px;
-  min-height: 44px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--ion-color-step-100, #2a2a2a);
+}
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--lens-text-muted);
+}
+.row {
+  align-items: start;
+  min-height: 40px;
+  padding-top: 6px;
+  border-bottom: 1px solid var(--lens-divider);
   color: inherit;
   text-decoration: none;
-}
-.row.critical .name {
-  font-weight: 700;
 }
 .name {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 14px;
+  font-size: 13px;
+  color: var(--lens-text-muted);
 }
-.name small {
-  display: block;
-  opacity: 0.7;
+.row.critical .name {
+  font-weight: 600;
+  color: var(--ion-text-color, #000);
 }
 .track {
   position: relative;
-  height: 14px;
+  height: 32px;
 }
 .bar {
   position: absolute;
   top: 0;
-  height: 100%;
-  border-radius: 3px;
-  opacity: 0.45;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--lens-bar-soft);
 }
 .row.critical .bar {
-  opacity: 1;
+  background: var(--lens-bar-strong);
 }
 .row.error .bar {
   outline: 2px solid var(--ion-color-danger);
+  outline-offset: 1px;
+}
+.duration {
+  position: absolute;
+  top: 16px;
+  font-size: 10px;
+  white-space: nowrap;
+  color: var(--lens-text-muted);
+}
+.hint {
+  margin-top: 12px;
 }
