@@ -1,0 +1,20 @@
+<div class="frame">
+  <svg
+    [attr.viewBox]="'0 0 ' + WIDTH + ' ' + HEIGHT"
+    preserveAspectRatio="none"
+    role="img"
+    [attr.aria-label]="ariaLabel()"
+  >
+    @for (line of lines(); track line.label) {
+      <polyline [attr.points]="line.points" [attr.stroke]="line.color" />
+    }
+  </svg>
+  <span class="max">{{ max() | number: '1.0-2' }} {{ unit() }}</span>
+</div>
+@if (series().length > 1) {
+  <div class="legend">
+    @for (line of series(); track line.label) {
+      <span><span class="dot" [style.background]="line.color"></span>{{ line.label }}</span>
+    }
+  </div>
+}

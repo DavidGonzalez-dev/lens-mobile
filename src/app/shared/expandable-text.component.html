@@ -1,0 +1,4 @@
+<span class="text">{{ expanded() ? text() : shortText() }}</span>
+@if (isLong()) {
+  <button type="button" (click)="expanded.set(!expanded())">{{ expanded() ? 'Show less' : 'Show more' }}</button>
+}

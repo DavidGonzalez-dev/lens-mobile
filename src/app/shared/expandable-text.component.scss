@@ -1,0 +1,12 @@
+.text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: 4px;
+  color: var(--ion-color-primary);
+  font: inherit;
+}

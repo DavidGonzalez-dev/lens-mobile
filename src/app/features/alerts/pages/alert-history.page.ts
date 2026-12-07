@@ -39,45 +39,7 @@ import { formatAlertValue } from '../alert-rule-form';
     IonButton,
     IonSpinner,
   ],
-  template: `
-    <ion-header>
-      <ion-toolbar>
-        <ion-buttons slot="start">
-          <ion-back-button defaultHref="/tabs/alerts" />
-        </ion-buttons>
-        <ion-title>History</ion-title>
-      </ion-toolbar>
-    </ion-header>
-
-    <ion-content>
-      @if (history.error()) {
-        <div class="ion-padding ion-text-center">
-          <ion-text color="danger"><p>Could not load the history.</p></ion-text>
-          <ion-button (click)="history.reload()">Retry</ion-button>
-        </div>
-      } @else if (!history.hasValue()) {
-        <div class="ion-padding ion-text-center"><ion-spinner /></div>
-      } @else if (history.value().length === 0) {
-        <p class="ion-padding ion-text-center">No alert has fired yet.</p>
-      } @else {
-        <ion-list>
-          @for (entry of history.value(); track entry.transition.id) {
-            <ion-item>
-              <ion-label>
-                <h2>{{ entry.ruleName }}</h2>
-                <p>{{ entry.transition.tsMs | date: 'dd/MM HH:mm:ss' }} · measured {{ entry.value }}</p>
-              </ion-label>
-              @if (entry.transition.toStatus === AlertStatus.FIRING) {
-                <ion-badge slot="end" color="danger">FIRED</ion-badge>
-              } @else {
-                <ion-badge slot="end" color="success">RESOLVED</ion-badge>
-              }
-            </ion-item>
-          }
-        </ion-list>
-      }
-    </ion-content>
-  `,
+  templateUrl: './alert-history.page.html',
 })
 export class AlertHistoryPage {
   protected readonly AlertStatus = AlertStatus;

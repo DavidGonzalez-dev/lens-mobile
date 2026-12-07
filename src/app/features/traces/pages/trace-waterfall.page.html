@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/traces" />
+    </ion-buttons>
+    <ion-title>Trace</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="compare">Compare</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (spans.error()) {
+    <div class="ion-padding ion-text-center">
+      <ion-text color="danger"><p>Could not load the trace.</p></ion-text>
+      <ion-button (click)="spans.reload()">Retry</ion-button>
+    </div>
+  } @else if (spans.isLoading()) {
+    <div class="ion-padding ion-text-center"><ion-spinner /></div>
+  } @else if (rows().length === 0) {
+    <p class="ion-padding ion-text-center">This trace has no spans.</p>
+  } @else {
+    <ion-note class="summary">
+      {{ rows()[0].span.name }} · {{ rows()[0].span.durationNs / NS_PER_MS | number: '1.0-1' }} ms · {{ rows().length }}
+      spans · bold = critical path
+    </ion-note>
+
+    @for (row of rows(); track row.span.spanId) {
+      <a
+        class="row"
+        [routerLink]="['spans', row.span.spanId]"
+        [class.critical]="critical().has(row.span.spanId)"
+        [class.error]="row.span.statusCode === SpanStatusCode.ERROR"
+      >
+        <span class="name" [style.padding-left.px]="row.depth * INDENT_PX">
+          {{ row.span.name }}
+          <small>{{ row.span.service }} · {{ row.span.durationNs / NS_PER_MS | number: '1.0-1' }} ms</small>
+        </span>
+        <span class="track">
+          <span
+            class="bar"
+            [style.left.%]="row.offsetPct"
+            [style.width.%]="row.widthPct < MIN_BAR_PCT ? MIN_BAR_PCT : row.widthPct"
+            [style.background]="serviceColor(row.span.service)"
+          ></span>
+        </span>
+      </a>
+    }
+  }
+</ion-content>

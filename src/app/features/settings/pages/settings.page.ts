@@ -44,80 +44,8 @@ import { SettingsStore } from '../settings.store';
     IonSegment,
     IonSegmentButton,
   ],
-  styles: `
-    .hint {
-      display: block;
-      padding: 4px 16px 12px;
-      font-size: 13px;
-    }
-  `,
-  template: `
-    <ion-header>
-      <ion-toolbar>
-        <ion-title>Settings</ion-title>
-      </ion-toolbar>
-    </ion-header>
-
-    <ion-content>
-      <ion-list>
-        <ion-list-header><ion-label>Data source</ion-label></ion-list-header>
-        <ion-radio-group value="local">
-          <ion-item>
-            <ion-radio value="local">Local (on this device)</ion-radio>
-          </ion-item>
-          <ion-item>
-            <ion-radio value="lens" [disabled]="true">Lens server</ion-radio>
-          </ion-item>
-        </ion-radio-group>
-        <ion-note class="hint"
-          >This prototype uses simulated data. The Lens server arrives in the final version.</ion-note
-        >
-      </ion-list>
-
-      <ion-list>
-        <ion-list-header><ion-label>Demo scenario</ion-label></ion-list-header>
-        <ion-item>
-          <ion-select
-            label="Incident"
-            labelPlacement="stacked"
-            [value]="selectedScenario()"
-            (ionChange)="selectedScenario.set($event.detail.value)"
-          >
-            @for (option of scenarios; track option.id) {
-              <ion-select-option [value]="option.id">{{ option.label }}</ion-select-option>
-            }
-          </ion-select>
-        </ion-item>
-        <ion-note class="hint">
-          {{ selectedDescription() }}
-          @if (selectedScenario() === store.settings().scenario) {
-            (loaded)
-          }
-        </ion-note>
-        <div class="ion-padding-horizontal">
-          <ion-button
-            expand="block"
-            fill="outline"
-            [disabled]="selectedScenario() === store.settings().scenario"
-            (click)="loadScenario()"
-          >
-            Load scenario
-          </ion-button>
-        </div>
-      </ion-list>
-
-      <ion-list>
-        <ion-list-header><ion-label>Theme</ion-label></ion-list-header>
-        <div class="ion-padding-horizontal">
-          <ion-segment [value]="store.settings().theme" (ionChange)="setTheme($event.detail.value)">
-            <ion-segment-button value="light"><ion-label>Light</ion-label></ion-segment-button>
-            <ion-segment-button value="dark"><ion-label>Dark</ion-label></ion-segment-button>
-            <ion-segment-button value="system"><ion-label>System</ion-label></ion-segment-button>
-          </ion-segment>
-        </div>
-      </ion-list>
-    </ion-content>
-  `,
+  styleUrl: './settings.page.scss',
+  templateUrl: './settings.page.html',
 })
 export class SettingsPage {
   protected readonly store = inject(SettingsStore);

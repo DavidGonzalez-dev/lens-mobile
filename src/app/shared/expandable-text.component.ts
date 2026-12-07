@@ -9,26 +9,8 @@ import { TRUNCATE_AT, truncate } from './truncate';
  */
 @Component({
   selector: 'app-expandable-text',
-  styles: `
-    .text {
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-    button {
-      background: none;
-      border: none;
-      padding: 0;
-      margin-left: 4px;
-      color: var(--ion-color-primary);
-      font: inherit;
-    }
-  `,
-  template: `
-    <span class="text">{{ expanded() ? text() : shortText() }}</span>
-    @if (isLong()) {
-      <button type="button" (click)="expanded.set(!expanded())">{{ expanded() ? 'Show less' : 'Show more' }}</button>
-    }
-  `,
+  styleUrl: './expandable-text.component.scss',
+  templateUrl: './expandable-text.component.html',
 })
 export class ExpandableTextComponent {
   readonly text = input.required<string>();

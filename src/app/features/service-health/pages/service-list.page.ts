@@ -41,56 +41,7 @@ const NS_PER_MS = 1_000_000;
     IonSpinner,
     IonButton,
   ],
-  template: `
-    <ion-header>
-      <ion-toolbar>
-        <ion-title>Services</ion-title>
-      </ion-toolbar>
-      <ion-toolbar>
-        <ion-segment [value]="range()" (ionChange)="range.set($any($event.detail.value))">
-          <ion-segment-button value="15m"><ion-label>15 min</ion-label></ion-segment-button>
-          <ion-segment-button value="1h"><ion-label>1 h</ion-label></ion-segment-button>
-          <ion-segment-button value="24h"><ion-label>24 h</ion-label></ion-segment-button>
-        </ion-segment>
-      </ion-toolbar>
-      <ion-toolbar>
-        <ion-segment [value]="sortBy()" (ionChange)="sortBy.set($any($event.detail.value))">
-          <ion-segment-button value="errors"><ion-label>Errors</ion-label></ion-segment-button>
-          <ion-segment-button value="latency"><ion-label>Latency</ion-label></ion-segment-button>
-        </ion-segment>
-      </ion-toolbar>
-    </ion-header>
-
-    <ion-content>
-      @if (services.error()) {
-        <div class="ion-padding ion-text-center">
-          <ion-text color="danger"><p>Could not load the services.</p></ion-text>
-          <ion-button (click)="services.reload()">Retry</ion-button>
-        </div>
-      } @else if (services.isLoading()) {
-        <div class="ion-padding ion-text-center"><ion-spinner /></div>
-      } @else if (sorted().length === 0) {
-        <p class="ion-padding ion-text-center">No traffic in this range.</p>
-      } @else {
-        <ion-list>
-          @for (service of sorted(); track service.service) {
-            <ion-item [routerLink]="service.service" detail>
-              <ion-label>
-                <h2>{{ service.service }}</h2>
-                <p>
-                  {{ service.rps | number: '1.2-2' }} req/s ·
-                  <ion-text [color]="service.errorRate > 0 ? 'danger' : undefined">
-                    {{ service.errorRate | percent: '1.1-1' }} errors
-                  </ion-text>
-                  · p99 {{ service.p99Ns / NS_PER_MS | number: '1.0-0' }} ms
-                </p>
-              </ion-label>
-            </ion-item>
-          }
-        </ion-list>
-      }
-    </ion-content>
-  `,
+  templateUrl: './service-list.page.html',
 })
 export class ServiceListPage {
   protected readonly NS_PER_MS = NS_PER_MS;

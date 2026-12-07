@@ -48,77 +48,8 @@ const NS_PER_MS = 1_000_000;
     IonSpinner,
     IonButton,
   ],
-  styles: `
-    section {
-      padding: 8px 16px 16px;
-    }
-    h3 {
-      margin: 8px 0;
-      font-size: 15px;
-    }
-  `,
-  template: `
-    <ion-header>
-      <ion-toolbar>
-        <ion-buttons slot="start">
-          <ion-back-button defaultHref="/tabs/services" />
-        </ion-buttons>
-        <ion-title>{{ service() }}</ion-title>
-      </ion-toolbar>
-      <ion-toolbar>
-        <ion-segment [value]="range()" (ionChange)="range.set($any($event.detail.value))">
-          <ion-segment-button value="15m"><ion-label>15 min</ion-label></ion-segment-button>
-          <ion-segment-button value="1h"><ion-label>1 h</ion-label></ion-segment-button>
-          <ion-segment-button value="24h"><ion-label>24 h</ion-label></ion-segment-button>
-        </ion-segment>
-      </ion-toolbar>
-    </ion-header>
-
-    <ion-content>
-      @if (points.error()) {
-        <div class="ion-padding ion-text-center">
-          <ion-text color="danger"><p>Could not load the metrics.</p></ion-text>
-          <ion-button (click)="points.reload()">Retry</ion-button>
-        </div>
-      } @else if (points.isLoading()) {
-        <div class="ion-padding ion-text-center"><ion-spinner /></div>
-      } @else if (series().length === 0) {
-        <p class="ion-padding ion-text-center">No traffic in this range.</p>
-      } @else {
-        <section>
-          <h3>Rate</h3>
-          <app-line-chart [series]="rateChart()" unit="req/min" ariaLabel="Requests per minute" />
-        </section>
-        <section>
-          <h3>Errors</h3>
-          <app-line-chart [series]="errorChart()" unit="errors/min" ariaLabel="Errors per minute" />
-        </section>
-        <section>
-          <h3>Latency</h3>
-          <app-line-chart [series]="latencyChart()" unit="ms" ariaLabel="Latency percentiles" />
-        </section>
-
-        <ion-list>
-          <ion-list-header><ion-label>Slowest operations (p99)</ion-label></ion-list-header>
-          @for (op of topOperations(); track op.name) {
-            <ion-item>
-              <ion-label>
-                <h3>{{ op.name }}</h3>
-                <p>{{ op.requestCount }} requests</p>
-              </ion-label>
-              <ion-label slot="end">{{ op.p99Ns / NS_PER_MS | number: '1.0-1' }} ms</ion-label>
-            </ion-item>
-          }
-        </ion-list>
-      }
-
-      <div class="ion-padding">
-        <ion-button expand="block" routerLink="/tabs/traces" [queryParams]="{ service: service() }">
-          View traces
-        </ion-button>
-      </div>
-    </ion-content>
-  `,
+  styleUrl: './service-detail.page.scss',
+  templateUrl: './service-detail.page.html',
 })
 export class ServiceDetailPage {
   /** From the route `:service` (withComponentInputBinding). */
