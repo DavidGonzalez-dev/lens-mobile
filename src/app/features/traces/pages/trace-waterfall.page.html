@@ -16,7 +16,7 @@
   } @else if (spans.isLoading()) {
     <div class="ion-padding ion-text-center"><ion-spinner /></div>
   } @else if (rows().length === 0) {
-    <p class="ion-padding ion-text-center">This trace has no spans.</p>
+    <p class="empty-state">This trace has no spans.</p>
   } @else {
     @let totalMs = rows()[0].span.durationNs / NS_PER_MS;
     <span class="muted">

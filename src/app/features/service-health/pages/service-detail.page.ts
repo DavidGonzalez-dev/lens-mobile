@@ -77,8 +77,8 @@ export class ServiceDetailPage {
     { label: 'errors', color: 'var(--ion-color-danger)', values: this.series().map((m) => m.errorCount) },
   ]);
   protected readonly latencyChart = computed<ChartSeries[]>(() => [
-    { label: 'p50', color: 'var(--ion-color-success)', values: this.series().map((m) => m.p50Ns / NS_PER_MS) },
-    { label: 'p90', color: 'var(--ion-color-warning)', values: this.series().map((m) => m.p90Ns / NS_PER_MS) },
+    { label: 'p50', color: 'var(--lens-ok)', values: this.series().map((m) => m.p50Ns / NS_PER_MS) },
+    { label: 'p90', color: 'var(--lens-warn)', values: this.series().map((m) => m.p90Ns / NS_PER_MS) },
     { label: 'p99', color: 'var(--ion-color-danger)', values: this.series().map((m) => m.p99Ns / NS_PER_MS) },
   ]);
 }

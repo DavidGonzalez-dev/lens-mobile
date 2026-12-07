@@ -19,7 +19,11 @@
   --lens-surface: #f2f2f2;
   --lens-text-muted: #616161;
   --lens-bar-strong: #3d3d3d;
-  --lens-bar-soft: #bdbdbd;
+  // Graphics and input borders need 3:1 against the background (WCAG 1.4.11), text 4.5:1 (1.4.3).
+  --lens-bar-soft: #8a8a8a;
+  --lens-field-border: #8a8a8a;
+  --lens-ok: #1e7e34;
+  --lens-warn: #a86400;
 }
 
 // Loaded after dark.class.css, so these win over Ionic's blue primary.
@@ -37,4 +41,7 @@
   --lens-text-muted: #a0a0a0;
   --lens-bar-strong: #e0e0e0;
   --lens-bar-soft: #6b6b6b;
+  --lens-field-border: #7a7a7a;
+  --lens-ok: #4fd67a;
+  --lens-warn: #ffd34d;
 }

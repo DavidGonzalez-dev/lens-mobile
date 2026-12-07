@@ -16,9 +16,9 @@
   } @else if (comparison.isLoading()) {
     <div class="ion-padding ion-text-center"><ion-spinner /></div>
   } @else if (result() === null) {
-    <p class="ion-padding ion-text-center">This trace no longer exists.</p>
+    <p class="empty-state">This trace no longer exists.</p>
   } @else if (result()!.pair === null) {
-    <p class="ion-padding ion-text-center">
+    <p class="empty-state">
       There is no other trace of {{ result()!.current.rootName }} in the last 24 h to compare with.
     </p>
   } @else {

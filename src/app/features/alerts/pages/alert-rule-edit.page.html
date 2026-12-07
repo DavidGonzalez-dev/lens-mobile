@@ -16,7 +16,7 @@
   } @else if (!data.hasValue()) {
     <div class="ion-padding ion-text-center"><ion-spinner /></div>
   } @else if (ruleId() && !data.value().rule) {
-    <p class="ion-padding ion-text-center">This rule does not exist.</p>
+    <p class="empty-state">This rule does not exist.</p>
   } @else {
     <label class="field-label" for="rule-name">Name</label>
     <ion-input

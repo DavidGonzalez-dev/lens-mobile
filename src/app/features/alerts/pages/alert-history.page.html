@@ -18,7 +18,7 @@
   } @else if (!history.hasValue()) {
     <div class="ion-padding ion-text-center"><ion-spinner /></div>
   } @else if (history.value().length === 0) {
-    <p class="ion-padding ion-text-center">No alert has fired yet.</p>
+    <p class="empty-state">No alert has fired yet.</p>
   } @else {
     <ion-list class="card-list">
       @for (entry of history.value(); track entry.transition.id) {

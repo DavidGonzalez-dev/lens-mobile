@@ -146,10 +146,10 @@ ion-list.card-list {
   background: var(--ion-color-danger);
 }
 .status-dot.warning {
-  background: var(--ion-color-warning);
+  background: var(--lens-warn);
 }
 .status-dot.ok {
-  background: var(--ion-color-success);
+  background: var(--lens-ok);
 }
 
 /* Pill chips (time range, filters, theme): an ion-segment with class="chips". */
@@ -226,11 +226,20 @@ nav.segmented a.selected {
 }
 ion-input.field,
 ion-select.field {
-  --border-color: var(--lens-border);
+  --border-color: var(--lens-field-border);
   --border-radius: 6px;
   --highlight-color-focused: var(--ion-color-primary);
   min-height: 48px;
   margin-bottom: 12px;
+}
+
+/* Nothing to show (no traffic, no rules, no events...): centered, muted, with room around it. */
+.empty-state {
+  margin: 32px 16px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--lens-text-muted);
 }
 
 /* Text helpers. */

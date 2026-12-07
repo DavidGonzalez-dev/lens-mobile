@@ -18,7 +18,7 @@
   } @else if (!rules.hasValue()) {
     <div class="ion-padding ion-text-center"><ion-spinner /></div>
   } @else if (rules.value().length === 0) {
-    <p class="ion-padding ion-text-center">No alert rules yet. Tap + to create one.</p>
+    <p class="empty-state">No alert rules yet. Tap + to create one.</p>
   } @else {
     <ion-list class="card-list">
       @for (item of rules.value(); track item.rule.id) {

@@ -22,7 +22,7 @@
   } @else if (points.isLoading()) {
     <div class="ion-padding ion-text-center"><ion-spinner /></div>
   } @else if (series().length === 0) {
-    <p class="ion-padding ion-text-center">No traffic in this range.</p>
+    <p class="empty-state">No traffic in this range.</p>
   } @else {
     <section class="chart-card">
       <h3>Requests per minute</h3>

@@ -70,7 +70,7 @@
   } @else if (loading()) {
     <div class="ion-padding ion-text-center"><ion-spinner /></div>
   } @else if (traces().length === 0) {
-    <p class="ion-padding ion-text-center">No traces match these filters.</p>
+    <p class="empty-state">No traces match these filters.</p>
   } @else {
     <span class="muted">{{ traces().length }} traces{{ hasMore() ? ' · scroll for more' : '' }}</span>
     <ion-list class="card-list">

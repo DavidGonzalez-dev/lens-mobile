@@ -30,7 +30,7 @@
   } @else if (services.isLoading()) {
     <div class="ion-padding ion-text-center"><ion-spinner /></div>
   } @else if (sorted().length === 0) {
-    <p class="ion-padding ion-text-center">No traffic in this range.</p>
+    <p class="empty-state">No traffic in this range.</p>
   } @else {
     <ion-list class="card-list">
       @for (service of sorted(); track service.service) {
@@ -44,6 +44,6 @@
         </ion-item>
       }
     </ion-list>
-    <p class="muted">Dot: red = critical (≥ 5 % errors), yellow = warning (≥ 1 %), green = normal.</p>
+    <p class="muted">Dot: red = critical (≥ 5 % errors), amber = warning (≥ 1 %), green = normal.</p>
   }
 </ion-content>
