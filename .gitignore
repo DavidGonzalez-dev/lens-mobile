@@ -82,3 +82,8 @@ Thumbs.db
 
 # Local AI tooling
 .atl/
+
+# Signing keys and APK signature files
+*.jks
+*.keystore
+*.idsig
